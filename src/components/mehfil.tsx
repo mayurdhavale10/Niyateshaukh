@@ -221,7 +221,7 @@ export default function MehfilGallery() {
     router.push('/contact');
   };
 
-  const featuredImage = { id: 7, image: '/mehfil/m7.webp' };
+  const featuredImage = { id: 8, image: '/event/event-2026-12-17.jpeg' };
   
   const images = [
     { id: 1, image: '/mehfil/m1.webp' },
