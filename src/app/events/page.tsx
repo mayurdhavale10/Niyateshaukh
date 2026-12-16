@@ -17,7 +17,7 @@ type EventDoc = {
   contactEmail?: string;
 };
 
-const DEFAULT_EVENT_HERO = '/mehfil/m7.webp';
+const DEFAULT_EVENT_HERO = '/event/event-2026-12-17.jpeg';
 
 // Custom Feather Pen SVG Icon Component
 function FeatherPenIcon({ className = "" }: { className?: string }) {
@@ -65,7 +65,7 @@ export default function EventsPage() {
     })();
   }, []);
 
-  const heroSrc = event?.photos?.[0] || DEFAULT_EVENT_HERO;
+  const heroSrc = DEFAULT_EVENT_HERO;
 
   const formattedDate = useMemo(() => {
     if (!event?.eventDate) return undefined;

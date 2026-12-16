@@ -29,11 +29,9 @@ export default function EventDetails({
   eventTime,
   venue
 }: Props) {
-  const [mode, setMode] = useState<'audience' | 'performer'>('audience');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [perfType, setPerfType] = useState<'story' | 'poetry' | 'shayari' | 'music' | 'singing' | ''>('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<SuccessReg | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -114,12 +112,6 @@ export default function EventDetails({
       return;
     }
 
-    // ✅ Performance type validation
-    if (mode === 'performer' && !perfType) {
-      setError('Please choose your performance type.');
-      return;
-    }
-
     setLoading(true);
     try {
       const res = await fetch('/api/registrations', {
@@ -130,8 +122,7 @@ export default function EventDetails({
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim() || undefined,
-          registrationType: mode,
-          performanceType: mode === 'performer' ? perfType : undefined,
+          registrationType: 'audience',
         }),
       });
       const data = await res.json();
@@ -181,7 +172,6 @@ export default function EventDetails({
     setName('');
     setPhone('');
     setEmail('');
-    setPerfType('');
     setError(null);
   }
 
@@ -210,35 +200,6 @@ export default function EventDetails({
 
       {!success ? (
         <form onSubmit={onSubmit} className="space-y-5">
-          {/* Register as */}
-          <div>
-            <label className="block text-sm mb-2 opacity-90 font-medium text-white">Register as</label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setMode('audience')}
-                className={`py-3 rounded-2xl border transition-all duration-300 ${
-                  mode === 'audience'
-                    ? 'bg-gradient-to-br from-purple-600 to-purple-700 border-purple-400/50 shadow-lg shadow-purple-500/30 text-white'
-                    : 'bg-white/5 border-white/20 hover:bg-white/10 hover:border-white/30 text-white'
-                }`}
-              >
-                Audience
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('performer')}
-                className={`py-3 rounded-2xl border transition-all duration-300 ${
-                  mode === 'performer'
-                    ? 'bg-gradient-to-br from-purple-600 to-purple-700 border-purple-400/50 shadow-lg shadow-purple-500/30 text-white'
-                    : 'bg-white/5 border-white/20 hover:bg-white/10 hover:border-white/30 text-white'
-                }`}
-              >
-                Get Lucky to Perform
-              </button>
-            </div>
-          </div>
-
           {/* Name */}
           <div>
             <label className="block text-sm mb-2 opacity-90 font-medium text-white">Name</label>
@@ -275,44 +236,6 @@ export default function EventDetails({
               placeholder="you@example.com"
             />
           </div>
-
-          {/* Performance type (only if performer) */}
-          {mode === 'performer' && (
-            <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-              <label className="block text-sm mb-2 opacity-90 font-medium text-white">
-                Performance Type
-              </label>
-              <div className="relative">
-                <select
-                  value={perfType}
-                  onChange={(e) => setPerfType(e.target.value as any)}
-                  className="w-full rounded-2xl bg-white/[0.08] backdrop-blur-sm text-white border border-white/20 px-4 py-3 outline-none appearance-none focus:bg-white/[0.12] focus:border-purple-400/50 transition-all duration-300 shadow-inner cursor-pointer"
-                >
-                  <option value="" className="text-black bg-white">
-                    Select
-                  </option>
-                  <option value="story" className="text-black bg-white">
-                    STORY
-                  </option>
-                  <option value="poetry" className="text-black bg-white">
-                    POETRY
-                  </option>
-                  <option value="shayari" className="text-black bg-white">
-                    SHAYARI
-                  </option>
-                  <option value="music" className="text-black bg-white">
-                    MUSIC
-                  </option>
-                  <option value="singing" className="text-black bg-white">
-                    SINGING
-                  </option>
-                </select>
-                <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center opacity-70 text-white">
-                  ▾
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Error */}
           {error && (

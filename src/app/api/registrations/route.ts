@@ -166,9 +166,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!registrationType || !['audience', 'performer'].includes(registrationType)) {
+    if (registrationType !== 'audience') {
       return NextResponse.json(
-        { error: 'Invalid registration type' },
+        { error: 'Only audience registration is open for this event' },
         { status: 400 }
       );
     }

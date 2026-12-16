@@ -68,8 +68,6 @@ export default function TicketUI({
   eventTime,
   venue,
 }: TicketProps) {
-  // Performance categories
-  const categories = ['STORY', 'POETRY', 'SHAYARI', 'MUSIC', 'SINGING'];
   const ticketRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = React.useState(false);
 
@@ -194,18 +192,6 @@ export default function TicketUI({
                     {eventName || 'Niyat-e-Shaukh'}
                   </h3>
                 </div>
-
-                {/* Performance Categories */}
-                <div className="hidden md:block space-y-3 mb-6">
-                  {categories.map((category) => (
-                    <div
-                      key={category}
-                      className="text-gray-300 text-sm font-medium uppercase tracking-wide"
-                    >
-                      {category}
-                    </div>
-                  ))}
-                </div>
               </div>
 
               {/* Event Details */}
@@ -269,7 +255,7 @@ export default function TicketUI({
                   </div>
                   <div className="bg-black/40 backdrop-blur-sm rounded-xl px-4 md:px-5 py-2.5 md:py-3 border border-white/20">
                     <div className="text-xs text-purple-200 mb-1">TYPE</div>
-                    <div className="font-semibold text-white text-base md:text-lg capitalize">{registrationType}</div>
+                    <div className="font-semibold text-white text-base md:text-lg">Audience</div>
                   </div>
                   <div className="bg-pink-600/20 backdrop-blur-sm rounded-xl px-4 md:px-5 py-2.5 md:py-3 border border-pink-400/30">
                     <div className="text-xs text-pink-200 font-medium">
@@ -277,18 +263,6 @@ export default function TicketUI({
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Categories on mobile - shown at bottom */}
-              <div className="md:hidden mt-6 grid grid-cols-2 gap-2">
-                {categories.map((category) => (
-                  <div
-                    key={category}
-                    className="text-gray-300 text-xs font-medium uppercase tracking-wide bg-white/5 px-3 py-2 rounded-lg text-center"
-                  >
-                    {category}
-                  </div>
-                ))}
               </div>
             </div>
           </div>
