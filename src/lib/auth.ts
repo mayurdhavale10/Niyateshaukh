@@ -35,7 +35,9 @@ export function isAdmin(email: string | null | undefined): boolean {
     normalizedEmail === 'niyateshaukkalyan@gmail.com' ||
     normalizedEmail === 'sujeetgarud111@gmail.com' ||
     normalizedEmail === 'niyateshaukh.entry@gmail.com' ||
-    normalizedEmail === 'dhavalemayur746@gmail.com'
+    normalizedEmail === 'dhavalemayur746@gmail.com' ||
+    normalizedEmail === 'adityabarve58@gmail.com' ||
+    normalizedEmail === 'nesentrymail@gmail.com'
   );
 }
 
