@@ -15,7 +15,9 @@ export default async function AdminLayout({
     userEmail === 'niyateshaukkalyan@gmail.com' ||
     userEmail === 'sujeetgarud111@gmail.com' ||
     userEmail === 'niyateshaukh.entry@gmail.com' ||
-    userEmail === 'dhavalemayur746@gmail.com';
+    userEmail === 'dhavalemayur746@gmail.com' ||
+    userEmail === 'adityabarve58@gmail.com' ||
+    userEmail === 'nesentrymail@gmail.com';
 
   if (!session || !isAdmin) {
     redirect('/');

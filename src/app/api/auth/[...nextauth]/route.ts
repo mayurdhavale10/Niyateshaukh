@@ -9,6 +9,8 @@ const AUTHORIZED_USERS = {
   'sujeetgarud111@gmail.com': 'super_admin',
   'niyateshaukh.entry@gmail.com': 'super_admin',
   'dhavalemayur746@gmail.com': 'super_admin',
+  'adityabarve58@gmail.com': 'super_admin',
+  'nesentrymail@gmail.com': 'super_admin',
 } as const;
 
 export const authOptions: NextAuthOptions = {
